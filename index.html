@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Yummy</title>
+
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/bootsrtap/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="./fontawesome-free-7.0.1-web/css/all.min.css">
+    
+
+    <link rel="stylesheet" href="./Style/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-content">
+           
+            <div class="logo-container">
+                <div class="yummy-logo">
+                    <svg viewBox="0 0 100 100" class="logo-svg">
+                        <!-- Stylized Y with food elements -->
+                        <defs>
+                            <linearGradient id="yGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#d89d5c;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8b7355;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Y letter -->
+                        <path d="M 30 20 L 50 50 L 50 80 Q 50 85 45 85 L 55 85 Q 60 85 60 80 L 60 50 L 70 20 Q 72 15 78 15 Q 83 15 85 20 L 70 50 L 50 50 L 30 20" 
+                              fill="url(#yGradient)" stroke="none"/>
+                       
+                        <circle cx="75" cy="25" r="6" fill="#d89d5c"/>
+                        <line x1="75" y1="32" x2="75" y2="42" stroke="#d89d5c" stroke-width="2"/>
+                      
+                        <ellipse cx="25" cy="30" rx="5" ry="8" fill="#d89d5c"/>
+                        <circle cx="25" cy="22" r="3" fill="#d89d5c"/>
+                    </svg>
+                </div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+       
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" data-index="0" onclick="showSection('home', event)">
+                    <i class="fas fa-home"></i> <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-index="1" onclick="showSection('search', event)">
+                    <i class="fas fa-search"></i> <span>Search</span>
+                </a>
+                <a href="#" class="nav-link" data-index="2" onclick="showSection('categories', event)">
+                    <i class="fas fa-list"></i> <span>Categories</span>
+                </a>
+                <a href="#" class="nav-link" data-index="3" onclick="showSection('area', event)">
+                    <i class="fas fa-globe"></i> <span>Area</span>
+                </a>
+                <a href="#" class="nav-link" data-index="4" onclick="showSection('ingredients', event)">
+                    <i class="fas fa-leaf"></i> <span>Ingredients</span>
+                </a>
+                <a href="#" class="nav-link" data-index="5" onclick="showSection('contact', event)">
+                    <i class="fas fa-envelope"></i> <span>Contact</span>
+                </a>
+            </nav>
+
+       
+            <div class="navbar-footer">
+                
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="Web">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="Share">
+                        <i class="fas fa-share"></i>
+                    </a>
+                </div>
+
+                <div class="language-switcher">
+                    <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('ar')">AR</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+  
+    <main class="main-content">
+        
+        <section id="home" class="section active">
+            <div class="section-header">
+                <h1>Home</h1>
+            </div>
+            <div class="meals-grid" id="homeGrid"></div>
+        </section>
+
+        
+        <section id="search" class="section" style="display: none;">
+            <div class="section-header">
+                <h1>Search</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchByName" placeholder="Search by meal name..." class="search-input">
+                    <button onclick="searchByName()" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchByLetter" placeholder="Search by first letter..." class="search-input" maxlength="1">
+                    <button onclick="searchByLetter()" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="meals-grid" id="searchResults"></div>
+        </section>
+
+    
+        <section id="categories" class="section" style="display: none;">
+            <div class="section-header">
+                <h1>Categories</h1>
+            </div>
+            <div class="filter-buttons" id="categoriesButtons"></div>
+            <div class="meals-grid" id="categoriesMeals"></div>
+        </section>
+
+        <section id="area" class="section" style="display: none;">
+            <div class="section-header">
+                <h1>Area</h1>
+            </div>
+            <div class="filter-buttons" id="areaButtons"></div>
+            <div class="meals-grid" id="areaMeals"></div>
+        </section>
+
+        
+        <section id="ingredients" class="section" style="display: none;">
+            <div class="section-header">
+                <h1>Ingredients</h1>
+            </div>
+            <div class="filter-buttons" id="ingredientsButtons"></div>
+            <div class="meals-grid" id="ingredientsMeals"></div>
+        </section>
+
+        
+        <section id="contact" class="section" style="display: none;">
+            <div class="section-header">
+                <h1>Contact</h1>
+            </div>
+            <div class="contact-container">
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" class="form-input">
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" class="form-input">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Your Phone" class="form-input">
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="number" id="age" placeholder="Your Age" class="form-input">
+                        <div class="error-message" id="ageError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Your Message" class="form-input" rows="5"></textarea>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>Submit</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+ 
+    <div id="mealModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeMealModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="mealModalBody"></div>
+        </div>
+    </div>
+
+    
+    <script src="./bootstrap-5.3.8-dist/bootsrtap/js/bootstrap.bundle.min.js"></script>
+    
+    
+    <script src="./Java/js.js"></script>
+</body>
+</html>
